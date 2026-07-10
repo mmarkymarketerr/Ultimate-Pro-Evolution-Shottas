@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>⚽⚽⚽⚽⚽⚽⚽⚽</title>
+
+<style>
+
+.gameArea {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+}
+
+.gameArea img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.centerGame {
+    text-align: center;
+}
+
+#goalkeeperGif1 {
+    display: none;
+    width: 90px;
+    margin-left: 1px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+.dibu:hover {
+    color: lightblue;
+    text-shadow: 0 0 10px gold;
+    transform: scale(1.1);
+    display: inline-block;
+    cursor: grab;
+}
+
+.memelas:hover {
+    color: darkblue;
+    text-shadow: 0 0 15px gold;
+    transform: scale(1.2);
+    display: inline-block;
+    cursor: grabbing;
+}
+
+#shootButton {
+    background-color: green;
+    color: gold;
+    padding: 10px 30px;
+    width: 120px;
+    height: 50px;
+    position: relative;
+    transition: 0.6s;
+    margin: 50px;
+    border-radius: 2px;
+    border: solid green;
+}
+
+#shootButton:hover {
+    background-color: lightgreen; /* FIXED */
+    transform: scale(3.15);
+    cursor: crosshair;
+}
+
+#goalkeeperGif1 {
+    display: none;
+    position: absolute;
+    width: 90px;
+    height: auto;
+    left: 50%;
+    top: 50%;
+transform: translate(-50%, -50%);
+}
+
+#shootButton:hover #shootText {
+    display: none;
+}
+
+#shootButton:hover #goalkeeperGif1 {
+    display: block;
+}
+
+#resetButton {
+    display: none;
+    background-color: silver;
+    color: black;
+    padding: 10px 30px;
+    margin: 20px;
+}
+
+#nextRoundButton {
+    display: none;
+    background-color: lightblue;
+    color: white;
+    padding: 10px 30px;
+    margin: 20px;
+}
+
+#nextRoundButton:hover {
+    background-color: lightblue; 
+    transform: scale(0.5);
+    cursor: none;
+}
+
+#hattrick {
+    display:none;
+    background-color: none;
+    color: gold;
+} 
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Garamond, serif;
+}
+
+#shootButton:hover #shootText {
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>ULTIMATE PRO EVOLUTION SHOTTAS</h1>
+<h2>You face the ultimate chance to snatch the crown and show the world you're the MVP</h2>
+
+<p id="opponent">
+You are facing 
+<span class="dibu">Dibu Martinez</span>
+</p>
+
+<h2 id="hattrick" style="display:none;">🎉 Hat Trick!🎩</h2>
+<p>Score a Hat Trick to qualify to the next round.</p>
+<h2 id="champion" style="display:none;">🏆 World Champion!!!🌎​</h2>
+
+<h3 id="round">Round: Easy</h3>
+<h3 id="scoreboard">Score: 0</h3>
+
+<div class="gameArea">
+    <img id="leftImage" src="ready-player.png">
+    <div class="centerGame">
+        <button id="shootButton">
+            <span id="shootText">SHOOT</span>
+            <img id="goalkeeperGif1" src="dibu.gif">
+        </button>
+    </div>
+    <img id="rightImage" src="dibu-wait.png">
+</div>
+
+<button id="resetButton">RESET</button>
+<button id="nextRoundButton">GET ON THE 🧑🏼‍✈️​ FOR THE NEXT ROUND</button>
+
+<p id="message"></p>
+
+<script>
+const leftImage = document.getElementById("leftImage");
+const rightImage = document.getElementById("rightImage");
+
+let difficulty = "Easy";
+let score = 0;
+let attempts = 0;
+const maxAttempts = 5;
+
+function updateScoreboard() {
+    document.getElementById("scoreboard").innerHTML = "Score: " + score;
+}
+
+// SHOOT BUTTON
+document.getElementById("shootButton").onclick = function() {
+    attempts++;
+    let chance = (difficulty === "Easy") ? 0.5 : 0.25;
+    let success = Math.random() < chance;
+
+    if (success) {
+        score++;
+        updateScoreboard();
+        leftImage.src = (difficulty === "Easy") ? "scored-player.png": "scored-playa.png";
+        rightImage.src = (difficulty === "Easy") ? "dibu-sad.png" : "memo-sad.png";
+        document.getElementById("message").innerHTML = "⚽ GOOOOOOAAAAAAAAL! Score: " + score;
+
+        if (score === 3 && difficulty === "Easy") {
+            document.getElementById("message").innerHTML = "🎉 Hat Trick! You qualify for Round 2!";
+            document.getElementById("hattrick").style.display = "block";
+            document.getElementById("shootButton").disabled = true;
+            document.getElementById("nextRoundButton").style.display = "inline-block";
+            return;
+        }
+
+        if (score === 3 && difficulty === "Hard") {
+            document.getElementById("message").innerHTML = "🏆🏆 You are the World Champion! Now go back to work. 🏆🏆";
+            document.getElementById("champion").style.display = "block";
+            document.getElementById("shootButton").disabled = true;
+            document.getElementById("resetButton").style.display = "inline-block";
+            return;
+        }
+    } else {
+        leftImage.src = "failed-player.png";
+        if (difficulty === "Easy") {
+            rightImage.src = "dibu-saves.png";
+            document.getElementById("message").innerHTML = "🧤 SAVED! El Dibu Martinez stopped your shot, making you look dumb.";
+        } else {
+            rightImage.src = "memo-saves.png";
+            document.getElementById("message").innerHTML = "🧤 SAVED! MEMELAS OCHOA IS A BEAST AND YOU'RE A BABY SHRIMP.";
+        }
+    }
+
+    if (attempts >= maxAttempts && score < 3) {
+        document.getElementById("message").innerHTML = "PACK YO SHIT AND GO HOME.";
+        document.getElementById("shootButton").disabled = true;
+        document.getElementById("resetButton").style.display = "inline-block";
+    }
+};
+
+// NEXT ROUND
+document.getElementById("nextRoundButton").onclick = function() {
+    difficulty = "Hard";
+    score = 0;
+    attempts = 0;
+    updateScoreboard();
+    document.getElementById("goalkeeperGif1").src = "memo.gif";
+    rightImage.src = "memo-wait.png";
+    leftImage.src = "ready-player.png";
+    document.getElementById("opponent").innerHTML = "Final Boss: <span class='memelas'>Memelas Ochoa</span>";
+    document.getElementById("round").innerHTML = "Round: Hard";
+    document.getElementById("message").innerHTML = "✈️ Welcome to the final stage! Now you face Memelas Ochoa.";
+    document.getElementById("shootButton").disabled = false;
+    document.getElementById("nextRoundButton").style.display = "none";
+};
+
+// RESET
+document.getElementById("resetButton").onclick = function() {
+    difficulty = "Easy";
+    score = 0;
+    attempts = 0;
+    updateScoreboard();
+    leftImage.src = "ready-player.png";
+    rightImage.src = "dibu-wait.png";
+    document.getElementById("round").innerHTML = "Round: Easy";
+    document.getElementById("message").innerHTML = "";
+    document.getElementById("shootButton").disabled = false;
+    document.getElementById("resetButton").style.display = "none";
+    document.getElementById("nextRoundButton").style.display = "none";
+    document.getElementById("opponent").innerHTML = "You are facing <span class='dibu'>Dibu Martinez</span>";
+    document.getElementById("champion").style.display = "none";
+    document.getElementById("hattrick").style.display = "none";
+    document.getElementById("goalkeeperGif1").src = "dibu.gif";
+};
+</script>
+
+</body>
+
+</html>
